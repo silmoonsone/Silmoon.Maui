@@ -9,6 +9,7 @@ using Silmoon.Maui.Enums;
 
 namespace Silmoon.Maui.Services
 {
+#pragma warning disable CS0067 // Event is part of the platform service contract and is raised only by implemented platforms.
     public class NotificationManagerService : INotificationManagerService
     {
         public event Func<NotificationEventArgs, NotificationBehaviorType?> OnNotificationReceived;
@@ -49,4 +50,5 @@ namespace Silmoon.Maui.Services
             return false;
         }
     }
+#pragma warning restore CS0067
 }

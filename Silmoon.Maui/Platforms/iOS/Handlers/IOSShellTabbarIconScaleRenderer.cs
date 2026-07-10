@@ -38,8 +38,16 @@ namespace Silmoon.Maui.Handlers
         {
             foreach (var tabbarItem in controller.TabBar.Items)
             {
-                tabbarItem.Image = tabbarItem.Image?.Scale(new CGSize(24, 24));
+                tabbarItem.Image = ScaleImage(tabbarItem.Image, new CGSize(24, 24));
             }
+        }
+
+        private static UIImage ScaleImage(UIImage image, CGSize size)
+        {
+            if (image is null) return null;
+
+            var renderer = new UIGraphicsImageRenderer(size);
+            return renderer.CreateImage(_ => image.Draw(new CGRect(CGPoint.Empty, size)));
         }
     }
 }
