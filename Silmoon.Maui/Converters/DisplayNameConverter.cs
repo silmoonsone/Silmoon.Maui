@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Silmoon.Maui.Converters
 {
-    public class DisplayNameConvert : IValueConverter
+    public class DisplayNameConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {

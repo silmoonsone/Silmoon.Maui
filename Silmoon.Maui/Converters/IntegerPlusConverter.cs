@@ -10,7 +10,7 @@ namespace Silmoon.Maui.Converters
     /// <summary>
     /// 传入的值加上一个传入的参数的值，返回结果，传入的值是一个数字，可以是int、long、float、double、decimal等
     /// </summary>
-    public class IntegerPlusConvert : IValueConverter
+    public class IntegerPlusConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {

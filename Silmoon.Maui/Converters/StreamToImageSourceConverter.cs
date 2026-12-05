@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Silmoon.Maui.Converters
 {
-    public class StreamToImageSourceConvert : IValueConverter
+    public class StreamToImageSourceConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {

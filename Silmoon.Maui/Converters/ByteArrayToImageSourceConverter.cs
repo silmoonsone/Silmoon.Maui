@@ -1,22 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace Silmoon.Maui.Converters
 {
-    public class NotConvert : IValueConverter
+    public class ByteArrayToImageSourceConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
-            if (value is bool value2) return !value2;
-            else return value;
+            return ByteToImageSource(value as byte[]);
         }
         public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
-            if (value is bool value2) return !value2;
-            else return value;
+            return null;
         }
+        public static ImageSource ByteToImageSource(byte[] imageBytes) => imageBytes == null || imageBytes.Length == 0 ? null : ImageSource.FromStream(() => new MemoryStream(imageBytes));
     }
 }
